@@ -80,10 +80,11 @@ function flatten(object, node) {
     }
     const kind = typeof value;
     let cell;
-    if (kind === 'string') cell = csvField(value);
+    if (kind === 'string') cell = value === '' ? '' : csvField(value);
     else if (kind === 'number') cell = String(value); // same text as JSON.stringify
     else if (kind === 'boolean') cell = value ? 'true' : 'false';
     else if (value === null) cell = '';
+    else if (value.length === 0) cell = '[]'; // empty array: no quoting scan
     else cell = csvField(JSON.stringify(value)); // array: compact JSON text
     columnsHere.push(child.col);
     cellsHere.push(cell);
